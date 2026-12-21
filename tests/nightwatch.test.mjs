@@ -6,7 +6,7 @@ import test from "node:test";
 import { NightShiftMemory } from "../src/omega-memory.mjs";
 import { applyGuardedFix, runTargetTests } from "../src/patch-guard.mjs";
 import { runPullThePlugVerification } from "../src/pull-the-plug-demo.mjs";
-import { buildMorningReportHtml, buildMorningReportMarkdown } from "../src/render-morning-report.mjs";
+import { buildMorningReportHtml, buildMorningReportMarkdown, writeMorningReports } from "../src/render-morning-report.mjs";
 import { fetchSonarCloudStatus, scanLocalSource } from "../src/sonar-client.mjs";
 
 function makeTempDir(prefix) {
@@ -139,6 +139,70 @@ test("Morning report generators produce accessible HTML and structured Markdown"
   assert.ok(html.includes('meta name="color-scheme" content="light dark"'));
   assert.ok(html.includes('role="region"'));
   assert.ok(html.includes("container-type: inline-size"));
+});
+
+test("writeMorningReports writes reports safely and blocks path traversal", () => {
+  const dir = makeTempDir("nw-reports");
+  try {
+    const runsDir = join(dir, "runs");
+    const docsDir = join(dir, "docs");
+    const summary = {
+      generatedAt: "2026-12-21T10:05:00Z",
+      projectKey: "khanglvm_nightwatch-sq",
+      elapsedMs: 120_000,
+      cyclesCompleted: 2,
+      crashRecoveries: 1,
+      tirionSessions: 2,
+      memoryRecords: 4,
+      qualityGate: "OK",
+      testsPassed: true,
+      passedTests: 9,
+      failedTests: 0,
+      secretsClean: true,
+      fixed: [],
+      rolledBack: [],
+      needsHuman: [],
+      agentNarrative: "Clean shift.",
+      recentLogLines: ["2026-12-21T10:05:00Z  [sonarqube ]  gate=OK"]
+    };
+    const out = writeMorningReports({ runsDir, docsDir, summary, allowedRoot: dir });
+    assert.ok(out.mdPath.endsWith("morning-report.md"));
+    assert.ok(out.htmlPath.endsWith("morning-report.html"));
+    assert.throws(
+      () => writeMorningReports({ runsDir: join(dir, "..", "escape"), docsDir, summary, allowedRoot: dir }),
+      RangeError
+    );
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("applyGuardedFix covers var-to-let, false-literal simplification, and trailing-slash Sonar host", async () => {
+  const dir = makeTempDir("nw-cov");
+  try {
+    mkdirSync(join(dir, "src"), { recursive: true });
+    mkdirSync(join(dir, "tests"), { recursive: true });
+    writeFileSync(
+      join(dir, "src", "legacy.mjs"),
+      "export function check(a) {\n  var ready = a === false;\n  return !ready;\n}\n"
+    );
+    writeFileSync(
+      join(dir, "tests", "legacy.test.mjs"),
+      'import assert from "node:assert/strict";\nimport test from "node:test";\nimport { check } from "../src/legacy.mjs";\ntest("ok", () => { assert.equal(check(true), true); assert.equal(check(false), false); });\n'
+    );
+    const s3504 = applyGuardedFix({ repoDir: dir, issue: { key: "v1", rule: "javascript:S3504", file: "src/legacy.mjs" } });
+    assert.equal(s3504.status, "FIXED_VERIFIED");
+    const s2589 = applyGuardedFix({ repoDir: dir, issue: { key: "v2", rule: "javascript:S2589", file: "src/legacy.mjs" } });
+    assert.equal(s2589.status, "FIXED_VERIFIED");
+    const res = await fetchSonarCloudStatus({
+      projectKey: "khanglvm_nightwatch-sq",
+      hostUrl: "https://sonarcloud.io///",
+      fetchImpl: async () => ({ ok: true, status: 200, json: async () => ({ projectStatus: { status: "OK" }, issues: [], component: { measures: [] } }) })
+    });
+    assert.equal(res.qualityGate, "OK");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test("Pull-the-plug SIGKILL test resumes from checkpoint without repeating Steps 1-2", async () => {
