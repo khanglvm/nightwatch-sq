@@ -1,4 +1,4 @@
-name: CI
+name: CI & SonarQube Cloud
 
 on:
   push:
@@ -19,3 +19,7 @@ jobs:
       - run: npm ci
       - run: node --test target-service/tests/*.test.mjs
       - run: node --test --test-name-pattern="^(?!Pull-the-plug)" tests/*.test.mjs
+      - name: SonarQube Cloud Scan
+        uses: SonarSource/sonarqube-scan-action@v5
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
