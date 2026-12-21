@@ -27,6 +27,6 @@ jobs:
             --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \
             tests/*.test.mjs target-service/tests/*.test.mjs
       - name: SonarQube Cloud Scan
-        uses: SonarSource/sonarqube-scan-action@v5
+        uses: SonarSource/sonarqube-scan-action@v6
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
