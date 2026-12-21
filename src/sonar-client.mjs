@@ -10,7 +10,7 @@ const STATIC_RULES = [
     category: "BUG_RISK",
     safeAutofix: true,
     description: "Remove redundant boolean equality literal (`=== true` / `=== false`).",
-    pattern: /([A-Za-z0-9_$.()]+)\s*===\s*(true|false)\b/g
+    pattern: /\b([A-Za-z_$][\w$.]{0,60})[ \t]{0,4}===[ \t]{0,4}(true|false)\b/g
   },
   {
     id: "javascript:S1440",
@@ -18,7 +18,7 @@ const STATIC_RULES = [
     category: "BUG_RISK",
     safeAutofix: true,
     description: "Replace loose equality (`==` / `!=`) with strict equality (`===` / `!==`).",
-    pattern: /(?<![=!<>])([=!])=(?!=)\s*(?!null\b|undefined\b)/g
+    pattern: /(?<![=!<>])([=!])=(?!=)[ \t]{0,4}(?!null\b|undefined\b)/g
   },
   {
     id: "javascript:S3504",
@@ -26,7 +26,7 @@ const STATIC_RULES = [
     category: "CODE_SMELL",
     safeAutofix: true,
     description: "Replace legacy `var` declaration with block-scoped `const` or `let`.",
-    pattern: /^\s*var\s+([A-Za-z_$][A-Za-z0-9_$]*)\s*=/gm
+    pattern: /^[ \t]{0,16}var[ \t]{1,4}([A-Za-z_$][\w$]{0,60})[ \t]{0,4}=/gm
   },
   {
     id: "javascript:S1135",
@@ -120,7 +120,10 @@ export async function fetchSonarCloudStatus({
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const base = hostUrl.replace(/\/+$/, "");
+  let base = hostUrl;
+  while (base.endsWith("/")) {
+    base = base.slice(0, -1);
+  }
   const encodedKey = encodeURIComponent(projectKey);
 
   try {

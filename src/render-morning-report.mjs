@@ -1,5 +1,14 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve, sep } from "node:path";
+
+function assertSafeDir(dirPath, allowedRoot) {
+  const resolved = resolve(dirPath);
+  const root = resolve(allowedRoot);
+  if (resolved !== root && !resolved.startsWith(`${root}${sep}`)) {
+    throw new RangeError(`Path ${resolved} escapes allowed root ${root}`);
+  }
+  return resolved;
+}
 
 function escapeHtml(value) {
   return String(value ?? "")
@@ -386,30 +395,38 @@ export function buildMorningReportHtml(summary) {
 `;
 }
 
-export function writeMorningReports({ runsDir, docsDir, summary }) {
-  mkdirSync(runsDir, { recursive: true });
+export function writeMorningReports({ runsDir, docsDir, summary, allowedRoot = process.cwd() }) {
+  const safeRunsDir = assertSafeDir(runsDir, allowedRoot);
+  mkdirSync(safeRunsDir, { recursive: true });
   const md = buildMorningReportMarkdown(summary);
   const html = buildMorningReportHtml(summary);
 
-  const mdPath = join(runsDir, "morning-report.md");
-  const htmlPath = join(runsDir, "morning-report.html");
-  const jsonPath = join(runsDir, "morning-report.json");
+  const mdPath = join(safeRunsDir, "morning-report.md");
+  const htmlPath = join(safeRunsDir, "morning-report.html");
+  const jsonPath = join(safeRunsDir, "morning-report.json");
 
   writeFileSync(mdPath, md, "utf8");
   writeFileSync(htmlPath, html, "utf8");
   writeFileSync(jsonPath, `${JSON.stringify(summary, null, 2)}\n`, "utf8");
 
   if (docsDir) {
-    mkdirSync(docsDir, { recursive: true });
-    writeFileSync(join(docsDir, "index.html"), html, "utf8");
-    writeFileSync(join(docsDir, ".nojekyll"), "", "utf8");
+    const safeDocsDir = assertSafeDir(docsDir, allowedRoot);
+    mkdirSync(safeDocsDir, { recursive: true });
+    writeFileSync(join(safeDocsDir, "index.html"), html, "utf8");
+    writeFileSync(join(safeDocsDir, ".nojekyll"), "", "utf8");
   }
   return { mdPath, htmlPath, jsonPath };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const runsDir = process.argv[2] || join(process.cwd(), "runs");
+  const cwd = resolve(process.cwd());
+  const runsDir = join(cwd, "runs");
   const summary = JSON.parse(readFileSync(join(runsDir, "morning-report.json"), "utf8"));
-  const out = writeMorningReports({ runsDir, docsDir: join(dirname(runsDir), "docs"), summary });
+  const out = writeMorningReports({
+    runsDir,
+    docsDir: join(dirname(runsDir), "docs"),
+    summary,
+    allowedRoot: cwd
+  });
   console.log(`Rendered reports: ${out.mdPath} and ${out.htmlPath}`);
 }

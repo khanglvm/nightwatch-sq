@@ -36,13 +36,13 @@ export function applyGuardedFix({ repoDir, issue, testArgs = null }) {
   let patched = original;
 
   if (issue.rule === "javascript:S2589") {
-    patched = patched.replaceAll(/([A-Za-z0-9_$.()]+)\s*===\s*true\b/g, "$1");
-    patched = patched.replaceAll(/([A-Za-z0-9_$.()]+)\s*===\s*false\b/g, "!$1");
+    patched = patched.replaceAll(/\b([A-Za-z_$][\w$.]{0,60})[ \t]{0,4}===[ \t]{0,4}true\b/g, "$1");
+    patched = patched.replaceAll(/\b([A-Za-z_$][\w$.]{0,60})[ \t]{0,4}===[ \t]{0,4}false\b/g, "!$1");
   } else if (issue.rule === "javascript:S1440") {
-    patched = patched.replaceAll(/(?<![=!<>])==(?!=)\s*(?!null\b|undefined\b)/g, "=== ");
-    patched = patched.replaceAll(/(?<![=!<>])!=(?!=)\s*(?!null\b|undefined\b)/g, "!== ");
+    patched = patched.replaceAll(/(?<![=!<>])==(?!=)[ \t]{0,4}(?!null\b|undefined\b)/g, "=== ");
+    patched = patched.replaceAll(/(?<![=!<>])!=(?!=)[ \t]{0,4}(?!null\b|undefined\b)/g, "!== ");
   } else if (issue.rule === "javascript:S3504") {
-    patched = patched.replaceAll(/^(\s*)var\s+([A-Za-z_$][A-Za-z0-9_$]*)\s*=/gm, "$1let $2 =");
+    patched = patched.replaceAll(/^([ \t]{0,16})var[ \t]{1,4}([A-Za-z_$][\w$]{0,60})[ \t]{0,4}=/gm, "$1let $2 =");
   } else {
     return {
       issueKey: issue.key,
