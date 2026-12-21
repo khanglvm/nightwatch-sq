@@ -1,0 +1,9 @@
+{"at":"2026-12-21T09:52:40.462Z","phase":"after_superstep","superstep":0,"completed":["input"],"next":["sonar_scout"]}
+{"at":"2026-12-21T09:52:41.824Z","phase":"after_superstep","superstep":1,"completed":["input","sonar_scout"],"next":["memory_filter"]}
+{"at":"2026-12-21T09:52:41.829Z","phase":"after_superstep","superstep":2,"completed":["input","sonar_scout","memory_filter"],"next":["tirion_diagnose"]}
+{"at":"2026-12-21T09:52:49.809Z","phase":"after_superstep","superstep":3,"completed":["input","sonar_scout","memory_filter","tirion_diagnose"],"next":["apply_and_verify"]}
+{"at":"2026-12-21T09:52:50.040Z","phase":"after_superstep","superstep":4,"completed":["input","sonar_scout","memory_filter","tirion_diagnose","apply_and_verify"],"next":["quality_gate_check"]}
+{"at":"2026-12-21T09:52:53.443Z","phase":"after_superstep","superstep":5,"completed":["input","sonar_scout","memory_filter","tirion_diagnose","apply_and_verify","quality_gate_check"],"next":["morning_briefer"]}
+{"at":"2026-12-21T09:52:55.697Z","phase":"after_superstep","superstep":6,"completed":["input","sonar_scout","memory_filter","tirion_diagnose","apply_and_verify","quality_gate_check","morning_briefer"],"next":["final"]}
+{"at":"2026-12-21T09:52:55.697Z","phase":"after_superstep","superstep":7,"completed":["input","sonar_scout","memory_filter","tirion_diagnose","apply_and_verify","quality_gate_check","morning_briefer","final"],"next":[]}
+{"at":"2026-12-21T09:52:55.698Z","phase":"finished","superstep":7,"completed":["input","sonar_scout","memory_filter","tirion_diagnose","apply_and_verify","quality_gate_check","morning_briefer","final"],"next":[]}

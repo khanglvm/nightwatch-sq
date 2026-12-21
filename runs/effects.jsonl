@@ -1,0 +1,5 @@
+{"at":"2026-12-21T09:52:41.820Z","step":"sonar_scout","cycle":1,"localIssues":4,"cloudGate":"UNAVAILABLE"}
+{"at":"2026-12-21T09:52:41.828Z","step":"memory_filter","cycle":1,"incoming":4,"queued":4,"memoryRecords":0}
+{"at":"2026-12-21T09:52:41.830Z","step":"tirion_diagnose","cycle":1,"queued":4}
+{"at":"2026-12-21T09:52:50.039Z","step":"apply_and_verify","cycle":1,"fixed":2,"rolledBack":1,"needsHuman":1}
+{"at":"2026-12-21T09:52:53.442Z","step":"quality_gate_check","cycle":1,"testsPassed":true,"qualityGate":"LOCAL_GREEN","secretsClean":true}

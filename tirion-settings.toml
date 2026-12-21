@@ -1,0 +1,15 @@
+# Shared workspace configuration for Sonar Tirion CLI
+# Points Tirion at a local OpenAI-compatible runtime (or override via TIRION_BUILD_PROVIDER_PROFILE)
+
+[provider_profiles.llamacpp]
+vendor = "llamacpp"
+base_url = "http://127.0.0.1:9931/v1"
+
+[model_profiles.local-qwen]
+provider_profile = "llamacpp"
+base_model = "Qwen/Qwen3.5-2B"
+
+[roles]
+build = "local-qwen"
+plan = "local-qwen"
+ask = "local-qwen"

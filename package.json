@@ -1,0 +1,19 @@
+{
+  "name": "nightwatch-sq",
+  "version": "1.0.0",
+  "description": "Autonomous overnight SonarQube quality-gate, flaky-test, and tech-debt crew built with Sonar Tirion and Future AGI Omega.",
+  "type": "module",
+  "packageManager": "npm@11.4.0",
+  "scripts": {
+    "start": "node src/night-shift.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "pull-the-plug": "node src/pull-the-plug-demo.mjs",
+    "report": "node src/render-morning-report.mjs"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@future-agi/omega-core": "^1.9.0",
+    "@future-agi/omega-memory": "^1.9.0",
+    "@future-agi/omega-sdk": "^1.9.0"
+  }
+}

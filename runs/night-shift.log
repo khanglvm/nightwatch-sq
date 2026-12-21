@@ -1,0 +1,6 @@
+2026-12-21T09:52:41.821Z  [scout     ]  cycle 1: scanned 5 files (4 local findings), SonarQube Cloud gate=UNAVAILABLE
+2026-12-21T09:52:41.828Z  [memory    ]  cycle 1: 4/4 issues queued (0 episodes in Omega FileMemoryStore)
+2026-12-21T09:52:49.808Z  [tirion    ]  cycle 1: supervised session subagent_session_4593dc6d-c7ff-4317-b473-bac54a467874 succeeded in 7902ms (exit=0)
+2026-12-21T09:52:50.039Z  [repair    ]  cycle 1: fixed=2, rolled_back=1, needs_human=1
+2026-12-21T09:52:53.442Z  [sonarqube ]  cycle 1: quality gate=LOCAL_GREEN, tests=4 passed / 0 failed, secrets=CLEAN
+2026-12-21T09:52:55.699Z  [report    ]  cycle 1: updated morning-report.md and docs/index.html (elapsed 0.3m)

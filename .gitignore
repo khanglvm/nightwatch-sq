@@ -1,0 +1,11 @@
+node_modules/
+.env
+.tirion/
+.scannerwork/
+runs/scratch-*/
+runs/*.tmp
+*.log.tmp
+.DS_Store
+runs/*.key
+runs/*.encrypted
+runs/omega-memory.json.reads.jsonl
