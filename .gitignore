@@ -9,3 +9,7 @@ runs/*.tmp
 runs/*.key
 runs/*.encrypted
 runs/omega-memory.json.reads.jsonl
+runs/pull-the-plug/*.key
+runs/pull-the-plug/*.encrypted
+runs/pull-the-plug/scratch-*/
+demo/

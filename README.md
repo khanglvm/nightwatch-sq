@@ -84,6 +84,18 @@ tirion-settings.toml         # Shared Tirion workspace configuration
 sonar-project.properties     # SonarQube Cloud project configuration
 ```
 
+## Verified 6.5-hour unattended run & live Morning Report
+
+- **Unattended run log (`6h 30m`, 20 cycles, 20 supervised Tirion sessions, 23 Omega memory episodes):** [runs/night-shift.log](runs/night-shift.log)
+- **Live Morning Handover Report (GitHub Pages):** https://khanglvm.github.io/nightwatch-sq/
+- **SonarQube Cloud Quality Gate (`Passed` on `main`):** https://sonarcloud.io/summary/overall?id=khanglvm_nightwatch-sq
+
+## AI tools used
+
+- **Sonar Tirion (`tirion v0.5.0.983`):** Headless CLI coding worker (`tirion --prompt`) supervised by Omega's `SubagentSupervisor` during every shift cycle, plus `tirion secrets scan` gating.
+- **Local `Qwen/Qwen3.5-2B` (OpenAI-compatible MPS server via `scripts/local-qwen-openai-server.py`):** Powers Omega's `morning_briefer` `agentStep` and Tirion's local model endpoint so the 6.5-hour shift ran with zero external API spend.
+- **Antigravity:** Assisted with project scaffolding, test authoring, and documentation edits alongside Tirion.
+
 ## License
 
 MIT

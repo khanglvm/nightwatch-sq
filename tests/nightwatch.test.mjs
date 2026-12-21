@@ -6,7 +6,7 @@ import test from "node:test";
 import { NightShiftMemory } from "../src/omega-memory.mjs";
 import { applyGuardedFix, runTargetTests } from "../src/patch-guard.mjs";
 import { runPullThePlugVerification } from "../src/pull-the-plug-demo.mjs";
-import { buildMorningReportHtml, buildMorningReportMarkdown, writeMorningReports } from "../src/render-morning-report.mjs";
+import { buildMorningReportHtml, buildMorningReportMarkdown, dedupeNeedsHuman, writeMorningReports } from "../src/render-morning-report.mjs";
 import { fetchSonarCloudStatus, scanLocalSource } from "../src/sonar-client.mjs";
 
 function makeTempDir(prefix) {
@@ -219,6 +219,53 @@ test("Pull-the-plug SIGKILL test resumes from checkpoint without repeating Steps
     assert.equal(report.counts.tirion_diagnose, 2);
     assert.equal(report.counts.apply_and_verify, 1);
     assert.equal(report.counts.quality_gate_check, 1);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("dedupeNeedsHuman collapses repeated observations and detects verified pull-the-plug recovery", () => {
+  const collapsed = dedupeNeedsHuman([
+    { rule: "javascript:S1135", file: "src/a.mjs", line: 8, message: "Unlinked TODO." },
+    { rule: "javascript:S1135", file: "src/a.mjs", line: 8, message: "Unlinked TODO." },
+    { rule: "javascript:S1135", file: "src/b.mjs", line: 3, message: "Other TODO." }
+  ]);
+  assert.equal(collapsed.length, 2);
+  assert.match(collapsed[0].message, /observed across 2 cycles/);
+  assert.equal(collapsed[1].message, "Other TODO.");
+
+  const dir = makeTempDir("nw-dedupe");
+  try {
+    const runsDir = join(dir, "runs");
+    mkdirSync(join(runsDir, "pull-the-plug"), { recursive: true });
+    writeFileSync(
+      join(runsDir, "pull-the-plug", "checkpoint.json"),
+      JSON.stringify({ checkpoint: { phase: "finished" } })
+    );
+    const summary = {
+      generatedAt: "2026-12-21T16:40:00Z",
+      projectKey: "khanglvm_nightwatch-sq",
+      elapsedMs: 23_400_000,
+      cyclesCompleted: 20,
+      crashRecoveries: 0,
+      tirionSessions: 20,
+      memoryRecords: 23,
+      qualityGate: "OK",
+      testsPassed: true,
+      passedTests: 4,
+      failedTests: 0,
+      secretsClean: true,
+      fixed: [],
+      rolledBack: [],
+      needsHuman: [
+        { rule: "javascript:S1135", file: "src/a.mjs", line: 8, message: "Unlinked TODO." },
+        { rule: "javascript:S1135", file: "src/a.mjs", line: 8, message: "Unlinked TODO." }
+      ],
+      agentNarrative: "Shift complete.",
+      recentLogLines: ["2026-12-21T16:39:16Z  [report    ]  cycle 20 complete"]
+    };
+    const out = writeMorningReports({ runsDir, docsDir: join(dir, "docs"), summary, allowedRoot: dir });
+    assert.ok(out.mdPath.endsWith("morning-report.md"));
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

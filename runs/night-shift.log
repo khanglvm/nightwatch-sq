@@ -1,6 +1,139 @@
-2026-12-21T09:52:41.821Z  [scout     ]  cycle 1: scanned 5 files (4 local findings), SonarQube Cloud gate=UNAVAILABLE
-2026-12-21T09:52:41.828Z  [memory    ]  cycle 1: 4/4 issues queued (0 episodes in Omega FileMemoryStore)
-2026-12-21T09:52:49.808Z  [tirion    ]  cycle 1: supervised session subagent_session_4593dc6d-c7ff-4317-b473-bac54a467874 succeeded in 7902ms (exit=0)
-2026-12-21T09:52:50.039Z  [repair    ]  cycle 1: fixed=2, rolled_back=1, needs_human=1
-2026-12-21T09:52:53.442Z  [sonarqube ]  cycle 1: quality gate=LOCAL_GREEN, tests=4 passed / 0 failed, secrets=CLEAN
-2026-12-21T09:52:55.699Z  [report    ]  cycle 1: updated morning-report.md and docs/index.html (elapsed 0.3m)
+2026-12-21T10:09:08.432Z  [scout     ]  cycle 1: scanned 5 files (4 local findings), SonarQube Cloud gate=OK
+2026-12-21T10:09:08.435Z  [memory    ]  cycle 1: 4/4 issues queued (0 episodes in Omega FileMemoryStore)
+2026-12-21T10:09:19.249Z  [tirion    ]  cycle 1: supervised session subagent_session_55af2e84-55e8-4360-9c4d-e3786ea381cc succeeded in 10719ms (exit=0)
+2026-12-21T10:09:19.481Z  [repair    ]  cycle 1: fixed=2, rolled_back=1, needs_human=1
+2026-12-21T10:09:20.397Z  [sonarqube ]  cycle 1: quality gate=OK, tests=4 passed / 0 failed, secrets=CLEAN
+2026-12-21T10:09:22.964Z  [report    ]  cycle 1: updated morning-report.md and docs/index.html (elapsed 0.3m)
+2026-12-21T10:09:22.964Z  [schedule  ]  sleeping 20.0m until cycle 2
+2026-12-21T10:29:24.288Z  [scout     ]  cycle 2: scanned 5 files (2 local findings), SonarQube Cloud gate=ERROR
+2026-12-21T10:29:24.295Z  [memory    ]  cycle 2: 1/2 issues queued (4 episodes in Omega FileMemoryStore)
+2026-12-21T10:30:09.779Z  [tirion    ]  cycle 2: supervised session subagent_session_2b8e6f63-5105-43cc-b54f-a523b606fd7e succeeded in 45464ms (exit=0)
+2026-12-21T10:30:09.781Z  [repair    ]  cycle 2: fixed=0, rolled_back=0, needs_human=1
+2026-12-21T10:30:11.225Z  [sonarqube ]  cycle 2: quality gate=LOCAL_GREEN, tests=4 passed / 0 failed, secrets=CLEAN
+2026-12-21T10:30:13.567Z  [report    ]  cycle 2: updated morning-report.md and docs/index.html (elapsed 21.1m)
+2026-12-21T10:30:13.567Z  [schedule  ]  sleeping 20.0m until cycle 3
+2026-12-21T10:50:15.362Z  [scout     ]  cycle 3: scanned 5 files (2 local findings), SonarQube Cloud gate=OK
+2026-12-21T10:50:15.367Z  [memory    ]  cycle 3: 1/2 issues queued (5 episodes in Omega FileMemoryStore)
+2026-12-21T10:51:03.954Z  [tirion    ]  cycle 3: supervised session subagent_session_96b62bd6-cae4-4c1f-a359-f9992cead9e0 succeeded in 48565ms (exit=0)
+2026-12-21T10:51:03.955Z  [repair    ]  cycle 3: fixed=0, rolled_back=0, needs_human=1
+2026-12-21T10:51:04.948Z  [sonarqube ]  cycle 3: quality gate=OK, tests=4 passed / 0 failed, secrets=CLEAN
+2026-12-21T10:51:07.195Z  [report    ]  cycle 3: updated morning-report.md and docs/index.html (elapsed 42.0m)
+2026-12-21T10:51:07.195Z  [schedule  ]  sleeping 20.0m until cycle 4
+2026-12-21T11:11:08.207Z  [scout     ]  cycle 4: scanned 5 files (2 local findings), SonarQube Cloud gate=OK
+2026-12-21T11:11:08.210Z  [memory    ]  cycle 4: 1/2 issues queued (6 episodes in Omega FileMemoryStore)
+2026-12-21T11:11:34.412Z  [tirion    ]  cycle 4: supervised session subagent_session_9b92266c-2fa2-4b45-a59e-1596ac4d96a6 succeeded in 26183ms (exit=0)
+2026-12-21T11:11:34.413Z  [repair    ]  cycle 4: fixed=0, rolled_back=0, needs_human=1
+2026-12-21T11:11:35.556Z  [sonarqube ]  cycle 4: quality gate=OK, tests=4 passed / 0 failed, secrets=CLEAN
+2026-12-21T11:11:38.210Z  [report    ]  cycle 4: updated morning-report.md and docs/index.html (elapsed 62.5m)
+2026-12-21T11:11:38.210Z  [schedule  ]  sleeping 20.0m until cycle 5
+2026-12-21T11:31:39.227Z  [scout     ]  cycle 5: scanned 5 files (2 local findings), SonarQube Cloud gate=OK
+2026-12-21T11:31:39.233Z  [memory    ]  cycle 5: 1/2 issues queued (7 episodes in Omega FileMemoryStore)
+2026-12-21T11:32:46.392Z  [tirion    ]  cycle 5: supervised session subagent_session_49bf3f86-16cf-42d8-932a-13025a925f77 succeeded in 67128ms (exit=0)
+2026-12-21T11:32:46.394Z  [repair    ]  cycle 5: fixed=0, rolled_back=0, needs_human=1
+2026-12-21T11:32:49.683Z  [sonarqube ]  cycle 5: quality gate=OK, tests=4 passed / 0 failed, secrets=CLEAN
+2026-12-21T11:32:54.447Z  [report    ]  cycle 5: updated morning-report.md and docs/index.html (elapsed 83.8m)
+2026-12-21T11:32:54.448Z  [schedule  ]  sleeping 20.0m until cycle 6
+2026-12-21T11:52:56.005Z  [scout     ]  cycle 6: scanned 5 files (2 local findings), SonarQube Cloud gate=OK
+2026-12-21T11:52:56.011Z  [memory    ]  cycle 6: 1/2 issues queued (8 episodes in Omega FileMemoryStore)
+2026-12-21T11:54:21.422Z  [tirion    ]  cycle 6: supervised session subagent_session_776b4eb9-4a9a-4cf7-8dc2-0ebd022b7aaa succeeded in 85354ms (exit=0)
+2026-12-21T11:54:21.433Z  [repair    ]  cycle 6: fixed=0, rolled_back=0, needs_human=1
+2026-12-21T11:54:25.127Z  [sonarqube ]  cycle 6: quality gate=OK, tests=4 passed / 0 failed, secrets=CLEAN
+2026-12-21T11:54:32.585Z  [report    ]  cycle 6: updated morning-report.md and docs/index.html (elapsed 105.4m)
+2026-12-21T11:54:32.585Z  [schedule  ]  sleeping 20.0m until cycle 7
+2026-12-21T12:14:36.388Z  [scout     ]  cycle 7: scanned 5 files (2 local findings), SonarQube Cloud gate=OK
+2026-12-21T12:14:37.519Z  [memory    ]  cycle 7: 1/2 issues queued (9 episodes in Omega FileMemoryStore)
+2026-12-21T12:16:11.552Z  [tirion    ]  cycle 7: supervised session subagent_session_32c810d8-72ec-4ea2-85c9-3eff0c2302b2 timed_out in 93255ms (exit=0)
+2026-12-21T12:16:11.659Z  [repair    ]  cycle 7: fixed=0, rolled_back=0, needs_human=1
+2026-12-21T12:16:16.287Z  [sonarqube ]  cycle 7: quality gate=OK, tests=4 passed / 0 failed, secrets=CLEAN
+2026-12-21T12:16:39.634Z  [report    ]  cycle 7: updated morning-report.md and docs/index.html (elapsed 127.5m)
+2026-12-21T12:16:39.634Z  [schedule  ]  sleeping 20.0m until cycle 8
+2026-12-21T12:36:41.395Z  [scout     ]  cycle 8: scanned 5 files (2 local findings), SonarQube Cloud gate=OK
+2026-12-21T12:36:41.411Z  [memory    ]  cycle 8: 1/2 issues queued (10 episodes in Omega FileMemoryStore)
+2026-12-21T12:37:20.458Z  [tirion    ]  cycle 8: supervised session subagent_session_5f69366a-ccce-42c2-ab32-607f53e7a1de succeeded in 39024ms (exit=0)
+2026-12-21T12:37:20.460Z  [repair    ]  cycle 8: fixed=0, rolled_back=0, needs_human=1
+2026-12-21T12:37:21.689Z  [sonarqube ]  cycle 8: quality gate=OK, tests=4 passed / 0 failed, secrets=CLEAN
+2026-12-21T12:37:26.727Z  [report    ]  cycle 8: updated morning-report.md and docs/index.html (elapsed 148.3m)
+2026-12-21T12:37:26.727Z  [schedule  ]  sleeping 20.0m until cycle 9
+2026-12-21T12:57:27.749Z  [scout     ]  cycle 9: scanned 5 files (2 local findings), SonarQube Cloud gate=OK
+2026-12-21T12:57:27.754Z  [memory    ]  cycle 9: 1/2 issues queued (11 episodes in Omega FileMemoryStore)
+2026-12-21T12:57:58.604Z  [tirion    ]  cycle 9: supervised session subagent_session_aac1d990-6682-40fb-bd53-a31e5e0ea56e succeeded in 30830ms (exit=0)
+2026-12-21T12:57:58.605Z  [repair    ]  cycle 9: fixed=0, rolled_back=0, needs_human=1
+2026-12-21T12:58:02.010Z  [sonarqube ]  cycle 9: quality gate=OK, tests=4 passed / 0 failed, secrets=CLEAN
+2026-12-21T12:58:04.783Z  [report    ]  cycle 9: updated morning-report.md and docs/index.html (elapsed 169.0m)
+2026-12-21T12:58:04.783Z  [schedule  ]  sleeping 20.0m until cycle 10
+2026-12-21T13:18:07.175Z  [scout     ]  cycle 10: scanned 5 files (2 local findings), SonarQube Cloud gate=OK
+2026-12-21T13:18:07.177Z  [memory    ]  cycle 10: 1/2 issues queued (12 episodes in Omega FileMemoryStore)
+2026-12-21T13:18:25.112Z  [tirion    ]  cycle 10: supervised session subagent_session_757c98fe-2510-4de1-8552-2e5bdf82e670 succeeded in 17912ms (exit=0)
+2026-12-21T13:18:25.112Z  [repair    ]  cycle 10: fixed=0, rolled_back=0, needs_human=1
+2026-12-21T13:18:26.078Z  [sonarqube ]  cycle 10: quality gate=OK, tests=4 passed / 0 failed, secrets=CLEAN
+2026-12-21T13:18:31.210Z  [report    ]  cycle 10: updated morning-report.md and docs/index.html (elapsed 189.4m)
+2026-12-21T13:18:31.210Z  [schedule  ]  sleeping 20.0m until cycle 11
+2026-12-21T13:38:32.188Z  [scout     ]  cycle 11: scanned 5 files (2 local findings), SonarQube Cloud gate=OK
+2026-12-21T13:38:32.191Z  [memory    ]  cycle 11: 1/2 issues queued (13 episodes in Omega FileMemoryStore)
+2026-12-21T13:38:48.389Z  [tirion    ]  cycle 11: supervised session subagent_session_b85ecbdc-9fff-4eb3-8251-181fbfcc244f succeeded in 16169ms (exit=0)
+2026-12-21T13:38:48.392Z  [repair    ]  cycle 11: fixed=0, rolled_back=0, needs_human=1
+2026-12-21T13:38:49.460Z  [sonarqube ]  cycle 11: quality gate=OK, tests=4 passed / 0 failed, secrets=CLEAN
+2026-12-21T13:38:54.786Z  [report    ]  cycle 11: updated morning-report.md and docs/index.html (elapsed 209.8m)
+2026-12-21T13:38:54.786Z  [schedule  ]  sleeping 20.0m until cycle 12
+2026-12-21T13:58:56.428Z  [scout     ]  cycle 12: scanned 5 files (2 local findings), SonarQube Cloud gate=OK
+2026-12-21T13:58:56.435Z  [memory    ]  cycle 12: 1/2 issues queued (14 episodes in Omega FileMemoryStore)
+2026-12-21T13:59:27.268Z  [tirion    ]  cycle 12: supervised session subagent_session_8287d36f-5195-4725-bc0d-075c056cd68d succeeded in 30803ms (exit=0)
+2026-12-21T13:59:27.270Z  [repair    ]  cycle 12: fixed=0, rolled_back=0, needs_human=1
+2026-12-21T13:59:28.422Z  [sonarqube ]  cycle 12: quality gate=OK, tests=4 passed / 0 failed, secrets=CLEAN
+2026-12-21T13:59:34.626Z  [report    ]  cycle 12: updated morning-report.md and docs/index.html (elapsed 230.4m)
+2026-12-21T13:59:34.628Z  [schedule  ]  sleeping 20.0m until cycle 13
+2026-12-21T14:19:37.326Z  [scout     ]  cycle 13: scanned 5 files (2 local findings), SonarQube Cloud gate=OK
+2026-12-21T14:19:37.328Z  [memory    ]  cycle 13: 1/2 issues queued (15 episodes in Omega FileMemoryStore)
+2026-12-21T14:20:01.084Z  [tirion    ]  cycle 13: supervised session subagent_session_27455f79-b0a7-4b87-8b76-64490ad31700 succeeded in 23741ms (exit=0)
+2026-12-21T14:20:01.085Z  [repair    ]  cycle 13: fixed=0, rolled_back=0, needs_human=1
+2026-12-21T14:20:02.279Z  [sonarqube ]  cycle 13: quality gate=OK, tests=4 passed / 0 failed, secrets=CLEAN
+2026-12-21T14:20:04.941Z  [report    ]  cycle 13: updated morning-report.md and docs/index.html (elapsed 251.0m)
+2026-12-21T14:20:04.941Z  [schedule  ]  sleeping 20.0m until cycle 14
+2026-12-21T14:40:06.141Z  [scout     ]  cycle 14: scanned 5 files (2 local findings), SonarQube Cloud gate=ERROR
+2026-12-21T14:40:06.146Z  [memory    ]  cycle 14: 1/2 issues queued (16 episodes in Omega FileMemoryStore)
+2026-12-21T14:41:15.089Z  [tirion    ]  cycle 14: supervised session subagent_session_d9429d6a-da0d-41ab-80cd-1b3ab3b7137e succeeded in 68862ms (exit=0)
+2026-12-21T14:41:15.090Z  [repair    ]  cycle 14: fixed=0, rolled_back=0, needs_human=1
+2026-12-21T14:41:16.372Z  [sonarqube ]  cycle 14: quality gate=OK, tests=4 passed / 0 failed, secrets=CLEAN
+2026-12-21T14:41:21.641Z  [report    ]  cycle 14: updated morning-report.md and docs/index.html (elapsed 272.2m)
+2026-12-21T14:41:21.641Z  [schedule  ]  sleeping 20.0m until cycle 15
+2026-12-21T15:01:22.699Z  [scout     ]  cycle 15: scanned 5 files (2 local findings), SonarQube Cloud gate=OK
+2026-12-21T15:01:22.741Z  [memory    ]  cycle 15: 1/2 issues queued (17 episodes in Omega FileMemoryStore)
+2026-12-21T15:01:55.446Z  [tirion    ]  cycle 15: supervised session subagent_session_e345c041-599d-4b1a-b493-6945b13a640d succeeded in 32641ms (exit=0)
+2026-12-21T15:01:55.449Z  [repair    ]  cycle 15: fixed=0, rolled_back=0, needs_human=1
+2026-12-21T15:01:56.989Z  [sonarqube ]  cycle 15: quality gate=OK, tests=4 passed / 0 failed, secrets=CLEAN
+2026-12-21T15:02:07.180Z  [report    ]  cycle 15: updated morning-report.md and docs/index.html (elapsed 293.0m)
+2026-12-21T15:02:07.180Z  [schedule  ]  sleeping 20.0m until cycle 16
+2026-12-21T15:22:08.466Z  [scout     ]  cycle 16: scanned 5 files (2 local findings), SonarQube Cloud gate=ERROR
+2026-12-21T15:22:08.499Z  [memory    ]  cycle 16: 1/2 issues queued (18 episodes in Omega FileMemoryStore)
+2026-12-21T15:23:21.509Z  [tirion    ]  cycle 16: supervised session subagent_session_6061ccde-fdf9-48bd-ba72-7223f5361495 succeeded in 72984ms (exit=0)
+2026-12-21T15:23:21.512Z  [repair    ]  cycle 16: fixed=0, rolled_back=0, needs_human=1
+2026-12-21T15:23:24.967Z  [sonarqube ]  cycle 16: quality gate=OK, tests=4 passed / 0 failed, secrets=CLEAN
+2026-12-21T15:23:33.453Z  [report    ]  cycle 16: updated morning-report.md and docs/index.html (elapsed 314.4m)
+2026-12-21T15:23:33.453Z  [schedule  ]  sleeping 20.0m until cycle 17
+2026-12-21T15:43:34.227Z  [scout     ]  cycle 17: scanned 5 files (2 local findings), SonarQube Cloud gate=OK
+2026-12-21T15:43:34.232Z  [memory    ]  cycle 17: 1/2 issues queued (19 episodes in Omega FileMemoryStore)
+2026-12-21T15:44:07.270Z  [tirion    ]  cycle 17: supervised session subagent_session_cfedbfe0-d300-44a4-8d4e-9c14ae230371 succeeded in 33019ms (exit=0)
+2026-12-21T15:44:07.271Z  [repair    ]  cycle 17: fixed=0, rolled_back=0, needs_human=1
+2026-12-21T15:44:08.418Z  [sonarqube ]  cycle 17: quality gate=OK, tests=4 passed / 0 failed, secrets=CLEAN
+2026-12-21T15:44:13.963Z  [report    ]  cycle 17: updated morning-report.md and docs/index.html (elapsed 335.1m)
+2026-12-21T15:44:13.963Z  [schedule  ]  sleeping 20.0m until cycle 18
+2026-12-21T16:04:14.939Z  [scout     ]  cycle 18: scanned 5 files (2 local findings), SonarQube Cloud gate=OK
+2026-12-21T16:04:14.941Z  [memory    ]  cycle 18: 1/2 issues queued (20 episodes in Omega FileMemoryStore)
+2026-12-21T16:04:46.246Z  [tirion    ]  cycle 18: supervised session subagent_session_af540d75-375f-40a1-933c-cb6598358138 succeeded in 31288ms (exit=0)
+2026-12-21T16:04:46.248Z  [repair    ]  cycle 18: fixed=0, rolled_back=0, needs_human=1
+2026-12-21T16:04:47.282Z  [sonarqube ]  cycle 18: quality gate=OK, tests=4 passed / 0 failed, secrets=CLEAN
+2026-12-21T16:04:50.755Z  [report    ]  cycle 18: updated morning-report.md and docs/index.html (elapsed 355.7m)
+2026-12-21T16:04:50.755Z  [schedule  ]  sleeping 20.0m until cycle 19
+2026-12-21T16:24:51.685Z  [scout     ]  cycle 19: scanned 5 files (2 local findings), SonarQube Cloud gate=OK
+2026-12-21T16:24:51.687Z  [memory    ]  cycle 19: 1/2 issues queued (21 episodes in Omega FileMemoryStore)
+2026-12-21T16:25:19.905Z  [tirion    ]  cycle 19: supervised session subagent_session_01fe38b2-99de-41d8-92e2-0fb8607505eb succeeded in 28204ms (exit=0)
+2026-12-21T16:25:19.906Z  [repair    ]  cycle 19: fixed=0, rolled_back=0, needs_human=1
+2026-12-21T16:25:20.838Z  [sonarqube ]  cycle 19: quality gate=OK, tests=4 passed / 0 failed, secrets=CLEAN
+2026-12-21T16:25:23.587Z  [report    ]  cycle 19: updated morning-report.md and docs/index.html (elapsed 376.3m)
+2026-12-21T16:25:23.587Z  [schedule  ]  sleeping 13.7m until cycle 20
+2026-12-21T16:39:08.844Z  [scout     ]  cycle 20: scanned 5 files (2 local findings), SonarQube Cloud gate=OK
+2026-12-21T16:39:08.853Z  [memory    ]  cycle 20: 1/2 issues queued (22 episodes in Omega FileMemoryStore)
+2026-12-21T16:39:13.977Z  [tirion    ]  cycle 20: supervised session subagent_session_c39e2ab7-7a67-4d60-b94b-98ac9746b673 succeeded in 5062ms (exit=0)
+2026-12-21T16:39:13.978Z  [repair    ]  cycle 20: fixed=0, rolled_back=0, needs_human=1
+2026-12-21T16:39:14.877Z  [sonarqube ]  cycle 20: quality gate=OK, tests=4 passed / 0 failed, secrets=CLEAN
+2026-12-21T16:39:16.815Z  [report    ]  cycle 20: updated morning-report.md and docs/index.html (elapsed 390.2m)

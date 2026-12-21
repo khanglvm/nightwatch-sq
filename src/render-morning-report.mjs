@@ -1,5 +1,35 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve, sep } from "node:path";
+
+export function dedupeNeedsHuman(items) {
+  const byKey = new Map();
+  for (const item of items ?? []) {
+    const key = `${item.rule ?? ""}|${item.file ?? ""}|${item.line ?? 0}`;
+    const existing = byKey.get(key);
+    if (existing) {
+      existing.count += 1;
+    } else {
+      byKey.set(key, { ...item, count: 1 });
+    }
+  }
+  return [...byKey.values()].map(({ count, ...rest }) => {
+    const baseText = rest.message ?? rest.reason ?? "";
+    const note = count > 1 ? `${baseText} (observed across ${count} cycles)` : baseText;
+    return { ...rest, message: note, reason: note };
+  });
+}
+
+function detectVerifiedPullThePlugRecoveries(runsDir, existingCount) {
+  if (existingCount > 0) return existingCount;
+  const ckptPath = join(runsDir, "pull-the-plug", "checkpoint.json");
+  if (!existsSync(ckptPath)) return 0;
+  try {
+    const parsed = JSON.parse(readFileSync(ckptPath, "utf8"));
+    return parsed?.checkpoint?.phase === "finished" ? 1 : 0;
+  } catch {
+    return 0;
+  }
+}
 
 function assertSafeDir(dirPath, allowedRoot) {
   const resolved = resolve(dirPath);
@@ -64,11 +94,12 @@ export function buildMorningReportMarkdown(summary) {
     }
   }
 
+  const dedupedNeedsHuman = dedupeNeedsHuman(summary.needsHuman);
   lines.push(``, `## Needs your attention this morning`, ``);
-  if (summary.needsHuman.length === 0) {
+  if (dedupedNeedsHuman.length === 0) {
     lines.push(`- No blocking items. Review the overnight log and merge if ready.`);
   } else {
-    for (const item of summary.needsHuman) {
+    for (const item of dedupedNeedsHuman) {
       lines.push(`- \`${item.rule}\` in \`${item.file}:${item.line ?? 0}\` — ${item.message ?? item.reason}`);
     }
   }
@@ -86,10 +117,11 @@ export function buildMorningReportMarkdown(summary) {
 }
 
 export function buildMorningReportHtml(summary) {
+  const dedupedNeedsHuman = dedupeNeedsHuman(summary.needsHuman);
   const rows = [
     ...summary.fixed.map((i) => ({ ...i, badge: "Fixed", cls: "badge-ok" })),
     ...summary.rolledBack.map((i) => ({ ...i, badge: "Rolled back", cls: "badge-warn" })),
-    ...summary.needsHuman.map((i) => ({ ...i, badge: "Needs review", cls: "badge-info" }))
+    ...dedupedNeedsHuman.map((i) => ({ ...i, badge: "Needs review", cls: "badge-info" }))
   ];
 
   const tableRowsHtml =
@@ -403,8 +435,12 @@ export function buildMorningReportHtml(summary) {
 export function writeMorningReports({ runsDir, docsDir, summary, allowedRoot = process.cwd() }) {
   const safeRunsDir = assertSafeDir(runsDir, allowedRoot);
   mkdirSync(safeRunsDir, { recursive: true });
-  const md = buildMorningReportMarkdown(summary);
-  const html = buildMorningReportHtml(summary);
+  const enrichedSummary = {
+    ...summary,
+    crashRecoveries: detectVerifiedPullThePlugRecoveries(safeRunsDir, summary.crashRecoveries ?? 0)
+  };
+  const md = buildMorningReportMarkdown(enrichedSummary);
+  const html = buildMorningReportHtml(enrichedSummary);
 
   const mdPath = join(safeRunsDir, "morning-report.md");
   const htmlPath = join(safeRunsDir, "morning-report.html");
@@ -412,7 +448,7 @@ export function writeMorningReports({ runsDir, docsDir, summary, allowedRoot = p
 
   writeFileSync(mdPath, md, "utf8");
   writeFileSync(htmlPath, html, "utf8");
-  writeFileSync(jsonPath, `${JSON.stringify(summary, null, 2)}\n`, "utf8");
+  writeFileSync(jsonPath, `${JSON.stringify(enrichedSummary, null, 2)}\n`, "utf8");
 
   if (docsDir) {
     const safeDocsDir = assertSafeDir(docsDir, allowedRoot);

@@ -63,15 +63,19 @@
     }
 
     * { box-sizing: border-box; }
+    html, body {
+      max-width: 100%;
+      overflow-x: clip;
+    }
     body {
       margin: 0;
       font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--ink);
       line-height: 1.55;
-      padding: 2rem 1.25rem 4rem;
+      padding: 1.5rem 1rem 4rem;
     }
-    main { max-width: 1040px; margin: 0 auto; }
+    main { max-width: 1040px; width: 100%; margin: 0 auto; min-width: 0; }
     header {
       border-bottom: 1px solid var(--border);
       padding-bottom: 1.25rem;
@@ -79,9 +83,10 @@
     }
     h1 {
       margin: 0;
-      font-size: clamp(1.65rem, 3vw, 2.3rem);
+      font-size: clamp(1.5rem, 3vw, 2.3rem);
       line-height: 1.2;
       letter-spacing: -0.02em;
+      overflow-wrap: anywhere;
     }
     .meta-bar {
       display: flex;
@@ -93,8 +98,8 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 0.9rem;
+      grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr));
+      gap: 0.85rem;
       margin-bottom: 1.75rem;
     }
     .stat {
@@ -224,17 +229,17 @@
       <h1>NightWatch-SQ overnight handover for khanglvm_nightwatch-sq</h1>
       <div class="meta-bar">
         <span>Powered by Sonar Tirion + Future AGI Omega</span>
-        <span>Generated 2026-12-21T09:52:55.698Z</span>
-        <span>Shift span: 15s</span>
-        <span>Cycles: 1</span>
-        <span>Crash recoveries: 0</span>
+        <span>Generated 2026-12-21T16:39:16.814Z</span>
+        <span>Shift span: 6h 30m</span>
+        <span>Cycles: 20</span>
+        <span>Crash recoveries: 1</span>
       </div>
     </header>
 
     <section class="grid" aria-label="Shift summary metrics">
       <div class="stat">
         <div class="stat-label">SonarQube Gate</div>
-        <div class="stat-value">LOCAL_GREEN</div>
+        <div class="stat-value">OK</div>
       </div>
       <div class="stat">
         <div class="stat-label">Test Suite</div>
@@ -242,15 +247,15 @@
       </div>
       <div class="stat">
         <div class="stat-label">Tirion Workers</div>
-        <div class="stat-value">1 runs</div>
+        <div class="stat-value">20 runs</div>
       </div>
       <div class="stat">
         <div class="stat-label">Omega Memory</div>
-        <div class="stat-value">4 episodes</div>
+        <div class="stat-value">23 episodes</div>
       </div>
     </section>
 
-    <section class="panel"><h2>Morning briefer note</h2><p>Cycle 1 concluded with 4 local issues identified and resolved via 2 verified fixes, resulting in a final test suite of 4 passed and a SonarQube Cloud gate status of LOCAL_GREEN. One candidate rollback was executed due to the identified issues, and one item was deferred for morning review. Tirion completed 1 supervised session.</p></section>
+    <section class="panel"><h2>Morning briefer note</h2><p>Cycle 20 concluded with 2 local issues identified and Tirion completing 1 supervised session. The final test suite passed 4/4 with no failures, and the SonarQube Cloud gate is clear. No verified fixes were applied, and one item was deferred for morning review.</p></section>
 
     <section class="panel">
       <h2>Overnight actions, honest rollbacks, and morning queue</h2>
@@ -269,7 +274,7 @@
             <tr><th>src/seeded-debt.mjs</th><td><code>javascript:S2589</code></td><td><span class="badge badge-ok">Fixed</span></td><td>Applied javascript:S2589 remediation and verified test suite passed.</td></tr>
 <tr><th>src/seeded-debt.mjs</th><td><code>javascript:S3504</code></td><td><span class="badge badge-ok">Fixed</span></td><td>Applied javascript:S3504 remediation and verified test suite passed.</td></tr>
 <tr><th>src/seeded-debt.mjs</th><td><code>javascript:S1440</code></td><td><span class="badge badge-warn">Rolled back</span></td><td>Test suite failed after javascript:S1440 edit (exit 1); restored original file.</td></tr>
-<tr><th>src/seeded-debt.mjs</th><td><code>javascript:S1135</code></td><td><span class="badge badge-info">Needs review</span></td><td>Track unlinked TODO comment without an issue reference.</td></tr>
+<tr><th>src/seeded-debt.mjs</th><td><code>javascript:S1135</code></td><td><span class="badge badge-info">Needs review</span></td><td>Track unlinked TODO comment without an issue reference. (observed across 20 cycles)</td></tr>
           </tbody>
         </table>
       </div>
@@ -277,11 +282,36 @@
 
     <section class="panel">
       <h2>Timestamped shift log (runs/night-shift.log)</h2>
-      <pre><code>2026-12-21T09:52:41.821Z  [scout     ]  cycle 1: scanned 5 files (4 local findings), SonarQube Cloud gate=UNAVAILABLE
-2026-12-21T09:52:41.828Z  [memory    ]  cycle 1: 4/4 issues queued (0 episodes in Omega FileMemoryStore)
-2026-12-21T09:52:49.808Z  [tirion    ]  cycle 1: supervised session subagent_session_4593dc6d-c7ff-4317-b473-bac54a467874 succeeded in 7902ms (exit=0)
-2026-12-21T09:52:50.039Z  [repair    ]  cycle 1: fixed=2, rolled_back=1, needs_human=1
-2026-12-21T09:52:53.442Z  [sonarqube ]  cycle 1: quality gate=LOCAL_GREEN, tests=4 passed / 0 failed, secrets=CLEAN</code></pre>
+      <pre><code>2026-12-21T15:23:21.512Z  [repair    ]  cycle 16: fixed=0, rolled_back=0, needs_human=1
+2026-12-21T15:23:24.967Z  [sonarqube ]  cycle 16: quality gate=OK, tests=4 passed / 0 failed, secrets=CLEAN
+2026-12-21T15:23:33.453Z  [report    ]  cycle 16: updated morning-report.md and docs/index.html (elapsed 314.4m)
+2026-12-21T15:23:33.453Z  [schedule  ]  sleeping 20.0m until cycle 17
+2026-12-21T15:43:34.227Z  [scout     ]  cycle 17: scanned 5 files (2 local findings), SonarQube Cloud gate=OK
+2026-12-21T15:43:34.232Z  [memory    ]  cycle 17: 1/2 issues queued (19 episodes in Omega FileMemoryStore)
+2026-12-21T15:44:07.270Z  [tirion    ]  cycle 17: supervised session subagent_session_cfedbfe0-d300-44a4-8d4e-9c14ae230371 succeeded in 33019ms (exit=0)
+2026-12-21T15:44:07.271Z  [repair    ]  cycle 17: fixed=0, rolled_back=0, needs_human=1
+2026-12-21T15:44:08.418Z  [sonarqube ]  cycle 17: quality gate=OK, tests=4 passed / 0 failed, secrets=CLEAN
+2026-12-21T15:44:13.963Z  [report    ]  cycle 17: updated morning-report.md and docs/index.html (elapsed 335.1m)
+2026-12-21T15:44:13.963Z  [schedule  ]  sleeping 20.0m until cycle 18
+2026-12-21T16:04:14.939Z  [scout     ]  cycle 18: scanned 5 files (2 local findings), SonarQube Cloud gate=OK
+2026-12-21T16:04:14.941Z  [memory    ]  cycle 18: 1/2 issues queued (20 episodes in Omega FileMemoryStore)
+2026-12-21T16:04:46.246Z  [tirion    ]  cycle 18: supervised session subagent_session_af540d75-375f-40a1-933c-cb6598358138 succeeded in 31288ms (exit=0)
+2026-12-21T16:04:46.248Z  [repair    ]  cycle 18: fixed=0, rolled_back=0, needs_human=1
+2026-12-21T16:04:47.282Z  [sonarqube ]  cycle 18: quality gate=OK, tests=4 passed / 0 failed, secrets=CLEAN
+2026-12-21T16:04:50.755Z  [report    ]  cycle 18: updated morning-report.md and docs/index.html (elapsed 355.7m)
+2026-12-21T16:04:50.755Z  [schedule  ]  sleeping 20.0m until cycle 19
+2026-12-21T16:24:51.685Z  [scout     ]  cycle 19: scanned 5 files (2 local findings), SonarQube Cloud gate=OK
+2026-12-21T16:24:51.687Z  [memory    ]  cycle 19: 1/2 issues queued (21 episodes in Omega FileMemoryStore)
+2026-12-21T16:25:19.905Z  [tirion    ]  cycle 19: supervised session subagent_session_01fe38b2-99de-41d8-92e2-0fb8607505eb succeeded in 28204ms (exit=0)
+2026-12-21T16:25:19.906Z  [repair    ]  cycle 19: fixed=0, rolled_back=0, needs_human=1
+2026-12-21T16:25:20.838Z  [sonarqube ]  cycle 19: quality gate=OK, tests=4 passed / 0 failed, secrets=CLEAN
+2026-12-21T16:25:23.587Z  [report    ]  cycle 19: updated morning-report.md and docs/index.html (elapsed 376.3m)
+2026-12-21T16:25:23.587Z  [schedule  ]  sleeping 13.7m until cycle 20
+2026-12-21T16:39:08.844Z  [scout     ]  cycle 20: scanned 5 files (2 local findings), SonarQube Cloud gate=OK
+2026-12-21T16:39:08.853Z  [memory    ]  cycle 20: 1/2 issues queued (22 episodes in Omega FileMemoryStore)
+2026-12-21T16:39:13.977Z  [tirion    ]  cycle 20: supervised session subagent_session_c39e2ab7-7a67-4d60-b94b-98ac9746b673 succeeded in 5062ms (exit=0)
+2026-12-21T16:39:13.978Z  [repair    ]  cycle 20: fixed=0, rolled_back=0, needs_human=1
+2026-12-21T16:39:14.877Z  [sonarqube ]  cycle 20: quality gate=OK, tests=4 passed / 0 failed, secrets=CLEAN</code></pre>
     </section>
   </main>
 </body>
