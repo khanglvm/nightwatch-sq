@@ -17,8 +17,15 @@ jobs:
         with:
           node-version: "24"
       - run: npm ci
-      - run: node --test target-service/tests/*.test.mjs
-      - run: node --test --test-name-pattern="^(?!Pull-the-plug)" tests/*.test.mjs
+      - name: Run full test suite with LCOV coverage
+        env:
+          NIGHTWATCH_LLM_MODE: scripted
+        run: |
+          mkdir -p coverage
+          node --test --experimental-test-coverage \
+            --test-reporter=spec --test-reporter-destination=stdout \
+            --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \
+            tests/*.test.mjs target-service/tests/*.test.mjs
       - name: SonarQube Cloud Scan
         uses: SonarSource/sonarqube-scan-action@v5
         env:

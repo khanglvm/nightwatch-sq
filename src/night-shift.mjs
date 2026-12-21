@@ -57,8 +57,20 @@ export function readSavedCheckpoint(runsDir) {
 export function createLocalProvider({
   baseUrl = process.env.NIGHTWATCH_LLM_BASE_URL || "http://127.0.0.1:9931/v1",
   model = process.env.NIGHTWATCH_LLM_MODEL || "Qwen/Qwen3.5-2B",
-  apiKey = process.env.NIGHTWATCH_LLM_API_KEY || "local-no-key-needed"
+  apiKey = process.env.NIGHTWATCH_LLM_API_KEY || "local-no-key-needed",
+  mode = process.env.NIGHTWATCH_LLM_MODE || "live"
 } = {}) {
+  if (mode === "scripted") {
+    return {
+      id: "local-qwen-mps",
+      supports: ["text"],
+      async generate(request) {
+        const last = [...(request.messages ?? [])].reverse().find((m) => m.role === "user");
+        const text = typeof last?.content === "string" ? last.content : "Shift completed cleanly.";
+        return { content: `Morning handover: ${text}` };
+      }
+    };
+  }
   return new ChatCompletionsCompatibleProvider({
     id: "local-qwen-mps",
     baseUrl,
