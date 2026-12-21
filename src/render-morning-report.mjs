@@ -172,15 +172,19 @@ export function buildMorningReportHtml(summary) {
     }
 
     * { box-sizing: border-box; }
+    html, body {
+      max-width: 100%;
+      overflow-x: clip;
+    }
     body {
       margin: 0;
       font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--ink);
       line-height: 1.55;
-      padding: 2rem 1.25rem 4rem;
+      padding: 1.5rem 1rem 4rem;
     }
-    main { max-width: 1040px; margin: 0 auto; }
+    main { max-width: 1040px; width: 100%; margin: 0 auto; min-width: 0; }
     header {
       border-bottom: 1px solid var(--border);
       padding-bottom: 1.25rem;
@@ -188,9 +192,10 @@ export function buildMorningReportHtml(summary) {
     }
     h1 {
       margin: 0;
-      font-size: clamp(1.65rem, 3vw, 2.3rem);
+      font-size: clamp(1.5rem, 3vw, 2.3rem);
       line-height: 1.2;
       letter-spacing: -0.02em;
+      overflow-wrap: anywhere;
     }
     .meta-bar {
       display: flex;
@@ -202,8 +207,8 @@ export function buildMorningReportHtml(summary) {
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 0.9rem;
+      grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr));
+      gap: 0.85rem;
       margin-bottom: 1.75rem;
     }
     .stat {
